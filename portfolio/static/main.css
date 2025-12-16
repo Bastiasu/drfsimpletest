@@ -1,0 +1,75 @@
+body {
+  background: #000;
+  color: #f8f9fa;
+  padding-top: 72px; /* leave space for fixed navbar */
+}
+
+.bg-black {
+  background: #000;
+}
+
+.card-project:hover {
+  border: 1px solid #eee;
+  cursor: pointer;
+}
+
+/* Make project images a uniform size */
+.card-project img.card-img-top {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+@media (max-width: 768px) {
+  .card-project img.card-img-top {
+    height: 160px !important;
+  }
+}
+
+/* Ensure the image container doesn't stretch the card unexpectedly */
+.card-project {
+  overflow: hidden;
+}
+
+/* Navbar customizations */
+.navbar-custom {
+  background: #ffffff !important; /* barra superior en blanco */
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  z-index: 1030;
+}
+
+.navbar-brand-custom,
+.nav-link-custom {
+  color: #000000 !important; /* texto oscuro para contraste */
+}
+
+.navbar-brand-custom i {
+  margin-right: 6px;
+  color: #1e90ff;
+}
+
+.nav-link-custom:hover {
+  color: #1e90ff !important;
+}
+
+.navbar-toggler-custom {
+  border: none;
+}
+
+.navbar-toggler-icon-custom i {
+  color: #000000 !important; /* icono del menú en negro sobre fondo blanco */
+}
+
+.btn-cv {
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 4px;
+  padding: 6px 10px;
+  text-decoration: none;
+}
+
+.btn-cv:hover {
+  background: #0b5ed7;
+  color: #fff;
+}

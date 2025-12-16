@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<img src="/static/logo.jpg" alt="Logo" style="height: 50px;">
+<p>📝 Blog personal - Noticias y artículos! ✨</p>
+<p>🔍 Explora nuestros últimos contenidos y descubre artículos interesantes sobre tecnología, viajes y más. 🌟</p>
+<p>💬 ¡No olvides dejar tus comentarios y compartir los posts que te gusten! 🚀</p>
+
+<p>👣 La huella digital es el rastro que dejamos al utilizar internet y dispositivos tecnológicos. 🌐 Cada vez que navegamos por la web, realizamos búsquedas, publicamos en redes sociales, compramos online o incluso cuando usamos aplicaciones, vamos dejando información personal que forma nuestra identidad digital. 💻 Esta huella puede ser activa (cuando compartimos conscientemente información) o pasiva (cuando los sistemas recopilan datos sobre nuestro comportamiento). 🔒 Es importante ser conscientes de nuestra huella digital ya que afecta nuestra privacidad, reputación online y seguridad en el mundo digital. 🛡️</p>
+
+<h1 class="fs-2">📰 Posts de Javier Bastias</h1>
+<h3>📊 Se Viene la Proxima Historia {{total_posts}} post{{total_posts|pluralize}}</h3>
+
+{% for post in posts %}
+
+<div class="py-3">
+
+  <div class="card card-body bg-black">
+    <div class="row">
+
+      <div class="col-3">
+        <img class="img-fluid" src="{{post.image.url}}" alt="{{post.title}}">
+
+      </div>
+      <div class="col-9">
+
+        <h1>📌 {{post.title}}</h1>
+        <p>📄 {{post.description|striptags|truncatechars:100}}</p>
+        <p>📅 {{post.date|date:'M d Y'|upper}}</p>
+
+        <a href="{% url 'blog:post_detail' post.id %}">🔗 {{post.title}}</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endfor %}
+
+{% endblock %}

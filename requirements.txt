@@ -1,0 +1,13 @@
+asgiref==3.8.1
+black==23.12.1
+click==8.1.7
+Django==3.2.23
+mypy-extensions==1.0.0
+pathspec==0.12.1
+Pillow==10.0.1
+platformdirs==4.0.0
+pytz==2023.3
+regex==2023.12.25
+sqlparse==0.4.4
+tomli==2.0.1
+typing-extensions==4.8.0

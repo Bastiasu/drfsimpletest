@@ -1,0 +1,48 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+{% load static %}
+
+<!-- Hero Section -->
+<header class="row bg-black">
+  <div class="col-md-4">
+    <img src="{% static 'portfolio/profile.jpeg' %}" />
+  </div>
+
+  <div class="col-md-8 my-auto p-4">
+    <h1>Hola, mi nombre es <strong>Javier Bastias</strong></h1>
+    <h3>Estudiante de Ingeniería en Informática</h3>
+    <p>Soy estudiante de Ingeniería en Informática y actualmente curso el segundo semestre. Me interesa la programación y las tecnologías web; trabajo con curiosidad y constancia para aprender de forma autónoma y mejorar mis habilidades resolviendo desafíos prácticos.</p>
+    <a class="btn btn-primary btn-lg rounded-0 my-3" href="{% static 'portfolio/cv.pdf' %}" download="cv.pdf">Descargar CV</a>
+  </div>
+</header>
+
+<!-- Porfolio Section -->
+<div class="row my-4 text-center">
+
+  <h3>Mis Proyectos</h3>
+  <p>Variedad de Proyectos Usando Variedad de Lenguajes de Programación</p>
+
+  {% for project in projects %}
+  <div class="col-md-4 p-4">
+    <div class="card bg-black card-project">
+      <img src="{{project.image.url }}" class="card-img-top" />
+
+      <div class="card-body">
+
+        <h2>{{ project.title }}</h2>
+        <p>{{ project.description }}</p>
+
+        {% if project.url %}
+        <a href="{{project.url}}" class="btn btn-light rounded-0 btn-sm" target="__blank" rel="noreferrer">Visit the
+          Project</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+
+{% endblock %}
